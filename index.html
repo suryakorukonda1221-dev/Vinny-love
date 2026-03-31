@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>For Vinny ❤️</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ffd6e0, #ffe6f0);
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 40px;
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 20px;
+      color: #333;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      margin: 10px;
+      box-shadow: 0 0 15px pink;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: pink;
+      font-size: 20px;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>For My Vinny ❤️</h1>
+
+<p id="text"></p>
+
+<img src="photo1.jpg">
+
+<br>
+
+<button onclick="showMessage()">Click me 💖</button>
+
+<p id="secret" style="display:none; font-size:22px; color:#ff4d6d;">
+  You’re not just special… you’re my favorite person forever 🥺❤️  
+  – Suryaa
+</p>
+
+<audio autoplay loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  let message = "You make my world brighter, Vinny… I’m so lucky to have you ❤️";
+  let i = 0;
+
+  function typing() {
+    if (i < message.length) {
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typing, 50);
+    }
+  }
+
+  typing();
+
+  function showMessage() {
+    document.getElementById("secret").style.display = "block";
+  }
+
+  function createHeart() {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
